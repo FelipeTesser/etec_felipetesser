@@ -1,59 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Acadêmico ETEC — Neo-Brutalisme Style 🚀
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de controle e consulta acadêmica desenvolvido em **Laravel** com autenticação **Laravel Breeze**. A interface foi totalmente customizada seguindo a identidade visual **Neo-Brutalista** (alta fidelidade em Branco, Preto e Vermelho), trazendo um design cru, moderno e de alto impacto visual, ideal para o ecossistema escolar.
 
-## About Laravel
+O projeto está totalmente integrado a um banco de dados relacional (MySQL) para gerenciar o fluxo de autenticação e os registros de rendimento e assiduidade dos alunos de forma dinâmica.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tecnologias Utilizadas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* **Framework PHP:** Laravel (v11.x)
+* **Ecossistema de Autenticação:** Laravel Breeze
+* **Estilização CSS:** Tailwind CSS (via Vite)
+* **Banco de Dados:** MySQL
+* **Linguagem de Template:** Blade (Laravel Components)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 📊 Estrutura e Recursos do Sistema
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Portal Público:** Páginas institucionais de fácil acesso para visitantes e futuros alunos.
+  * `Home (Welcome)`: Portal de entrada com links rápidos para a área do aluno.
+  * `Cursos`: Listagem dos cursos técnicos oferecidos (Eixo: Gestão e Negócios).
+  * `Eventos`: Calendário de palestras, workshops e semanas técnicas.
+* **Área Restrita (Dashboard):** Painel protegido por autenticação que consome dados reais do banco:
+  * Saudação dinâmica baseada no usuário logado via `Auth::user()`.
+  * Card de **Rendimento** exibindo o Curso, Módulo e Menção Geral.
+  * Card de **Faltas** com contador de assiduidade integrado.
+  * Card de **Matrícula** indicando a situação cadastral na secretaria.
+* **Segurança e Rotas:**
+  * Tratamento customizado de erros com **Página 404 Brutalista** via `Route::fallback`.
+  * Criptografia de senhas nativa utilizando algoritmos robustos de hash.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Como Executar o Projeto Localmente
 
-### Premium Partners
+Siga os passos abaixo para clonar, configurar e rodar a aplicação na sua máquina:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. Pré-requisitos
+Certifique-se de ter instalado em seu ambiente de desenvolvimento:
+* PHP (>= 8.2)
+* Composer
+* Node.js & NPM
+* Servidor MySQL (XAMPP, WampServer ou Docker)
 
-## Contributing
+### 2. Instalação das Dependências
+No terminal da raiz do projeto, execute os comandos para instalar as bibliotecas do PHP e do ecossistema Node:
+```bash
+composer install
+npm install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
 
-## Code of Conduct
+### 3. Configuração do Banco de Dados (.env)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Crie o seu arquivo de configuração local a partir do exemplo do framework:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
 
-## License
+Abra o arquivo `.env` gerado e configure as credenciais do seu MySQL local:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```ini
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=etec_felipe
+DB_USERNAME=root
+DB_PASSWORD=
+
+```
+
+*Nota: Lembre-se de abrir o phpMyAdmin (ou seu gerenciador de banco) e criar o banco de dados vazio chamado `etec_felipe` antes do próximo passo.*
+
+### 4. Gerar a Chave da Aplicação e Migrations
+
+Gere a chave criptográfica de segurança do Laravel e rode as migrações para estruturar as tabelas e alimentar o banco com os dados fictícios do Felipe (Seeder):
+
+```bash
+php artisan key:generate
+php artisan migrate --seed
+
+```
+
+### 5. Iniciar os Servidores locais
+
+Abra dois terminais na raiz do projeto e execute os comandos abaixo para manter os servidores do PHP e do compilador de assets (Tailwind/Vite) ativos:
+
+* **Terminal 1 (PHP Server):**
+
+```bash
+  php artisan serve
+
+```
+
+* **Terminal 2 (Vite Compiler):**
+
+```bash
+  npm run dev
+
+```
+
+Acesse a aplicação pelo navegador através do endereço: `http://localhost:8000`
+
+---
+
+## 🔒 Credenciais de Teste Corporativo (Felipe)
+
+Para testar o fluxo completo do Dashboard com dados preenchidos automaticamente pelo Seeder, utilize as seguintes credenciais na tela de login:
+
+* **E-mail:** `felipe.oliveira@etec.sp.gov.br`
+* **Senha:** `senha123`
+
+```
